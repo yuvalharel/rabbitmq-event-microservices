@@ -1,0 +1,26 @@
+version: '3.9'
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  producer:
+    image: yuvalh6200/rabbit-producer:1.0
+    environment:
+      - RABBIT_HOST=rabbitmq
+    depends_on:
+      - rabbitmq
+    ports:
+      - "8080:8080"
+
+  consumer:
+    image: yuvalh6200/rabbit-consumer:1.0
+    environment:
+      - RABBIT_HOST=rabbitmq
+    depends_on:
+      - rabbitmq
+    ports:
+      - "8081:8081"  
